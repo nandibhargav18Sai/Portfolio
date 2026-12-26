@@ -9,6 +9,11 @@
     lenis = new Lenis({ duration: 1.1, smoothWheel: true });
     function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
     if (typeof gsap === 'undefined') requestAnimationFrame(raf);
+
+    // An in-progress glide would override a nav link's jump, so stop it first.
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('a[href^="#"]')) lenis.reset();
+    });
   }
 
   if (!reducedMotion && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined'){

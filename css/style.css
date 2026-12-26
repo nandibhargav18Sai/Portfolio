@@ -79,9 +79,6 @@ h3 {
 .profile-card-id,
 .preloader-bars,
 .preloader-title ~ button,
-.section-inner > .eyebrow:first-child,
-.cloud-copy > .eyebrow,
-.contact-grid .eyebrow,
 .project-row:not(.featured) .project-preview {
   display: none;
 }
@@ -305,7 +302,7 @@ h3 {
 /* Sections */
 .section {
   position: relative;
-  padding: 72px 0;
+  padding: 56px 0;
   border-bottom: 1px solid var(--line);
   scroll-margin-top: 68px;
 }
@@ -314,12 +311,6 @@ h3 {
 .editorial-heading,
 .cloud-heading {
   font-size: clamp(1.8rem, 3.4vw, 2.6rem);
-  margin-bottom: 20px;
-}
-
-.section-lede {
-  color: var(--dim);
-  max-width: 56ch;
   margin-bottom: 28px;
 }
 
@@ -456,7 +447,6 @@ h3 {
 }
 
 .profile-card {
-  border-bottom: 1px solid var(--navy);
   padding: 14px 0;
   font-size: 0.85rem;
   color: var(--dim);
@@ -578,10 +568,6 @@ h3 {
   grid-template-columns: minmax(0, 1fr);
 }
 
-.project-row.featured {
-  grid-template-columns: minmax(0, 1fr) 220px;
-}
-
 .project-row-main {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr);
@@ -635,37 +621,9 @@ summary {
   margin-top: 8px;
 }
 
-.pipeline {
-  list-style: none;
-  border-left: 1px solid var(--navy);
-  font: 0.78rem/2.6 var(--mono);
-  color: var(--navy);
-  padding-left: 18px;
-  align-self: start;
-}
-
 /* CloudOps */
 .cloud-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px;
-  align-items: center;
-  margin-bottom: 32px;
-}
-
-.cloud-status {
-  margin-bottom: 12px;
-}
-
-.status-tag {
-  font-weight: 600;
-  color: var(--navy);
-  margin-right: 10px;
-}
-
-#cloud-network {
-  width: 100%;
-  height: auto;
+  margin-bottom: 0;
 }
 
 /* Certifications & Timeline */
@@ -939,8 +897,7 @@ summary {
 
 /* Responsive */
 @media (max-width: 1023px) {
-  .skills-canvas-wrap,
-  #skills .section-lede {
+  .skills-canvas-wrap {
     display: none;
   }
 }
@@ -955,9 +912,7 @@ summary {
     display: block;
   }
 
-  .project-row.featured,
   .about-grid,
-  .cloud-grid,
   .contact-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -969,10 +924,6 @@ summary {
   .about-grid .editorial-heading {
     grid-row: auto;
   }
-
-  .pipeline {
-    margin-left: 56px;
-  }
 }
 
 @media (max-width: 640px) {
@@ -983,7 +934,7 @@ summary {
   }
 
   .section {
-    padding: 52px 0;
+    padding: 40px 0;
   }
 
   #hero {
@@ -1001,7 +952,7 @@ summary {
   }
 
   .hero-portrait {
-    justify-self: start;
+    justify-self: center;
     max-width: 280px;
   }
 
@@ -1015,10 +966,6 @@ summary {
 
   .project-row-main {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .pipeline {
-    margin-left: 0;
   }
 }
 

@@ -198,75 +198,6 @@ document.addEventListener('DOMContentLoaded', () => {
     legend.innerHTML = ['<div class="legend-group"><h4>AWS Compute, Storage & Database</h4><p>Amazon EC2, AWS Lambda, Auto Scaling, Amazon S3, Amazon EBS, Amazon DynamoDB</p></div>', '<div class="legend-group"><h4>AWS Networking, Security & Monitoring</h4><p>Amazon VPC, AWS IAM, Elastic Load Balancing, Amazon CloudWatch, AWS CloudTrail, AWS Config</p></div>', '<div class="legend-group"><h4>AWS Automation & Integration</h4><p>AWS Systems Manager (SSM), AWS Step Functions, Amazon EventBridge, Amazon SNS, Amazon SQS</p></div>', '<div class="legend-group"><h4>Programming & Automation</h4><p>Python, Boto3, C</p></div>', '<div class="legend-group"><h4>Operating Systems & Version Control</h4><p>Linux, Git, GitHub</p></div>', '<div class="legend-group"><h4>Backend & Web Development</h4><p>FastAPI, REST APIs, Pydantic, HTML5, CSS3, JavaScript</p></div>', '<div class="legend-group"><h4>Machine Learning & AI</h4><p>Machine Learning, Scikit-learn, Pandas, LLM API Integration, Prompt Engineering</p></div>', '<div class="legend-group"><h4>Tools</h4><p>Jupyter Notebook, Power BI</p></div>'].join('');
   }
 
-  /* =========================================================
-     CLOUD LEARNING DIAGRAM
-  ========================================================= */
-  function buildCloudNetwork(){
-    const svg = document.getElementById('cloud-network');
-    if (!svg) return;
-    const ns = 'http://www.w3.org/2000/svg';
-
-    const center = { x:350, y:110, label:'AWS' };
-    const awsLeaves = ['EC2','Lambda','S3','IAM','VPC','CloudWatch','CloudTrail'];
-    const netCenter = { x:350, y:430, label:'Automation' };
-    const netLeaves = ['SSM','Step Functions','EventBridge','SNS','SQS'];
-
-    function radialLeaves(cx, cy, leaves, radius, startAngle, endAngle){
-      return leaves.map((label, i) => {
-        const t = leaves.length === 1 ? 0.5 : i/(leaves.length-1);
-        const angle = startAngle + (endAngle-startAngle) * t;
-        return { label, x: cx + Math.cos(angle)*radius, y: cy + Math.sin(angle)*radius };
-      });
-    }
-
-    const awsPoints = radialLeaves(center.x, center.y, awsLeaves, 165, Math.PI*0.05, Math.PI*0.95);
-    const netPoints = radialLeaves(netCenter.x, netCenter.y, netLeaves, 150, Math.PI*1.05, Math.PI*1.95);
-
-    function drawTree(centerNode, points, color){
-      points.forEach(p => {
-        const line = document.createElementNS(ns,'line');
-        line.setAttribute('x1', centerNode.x); line.setAttribute('y1', centerNode.y);
-        line.setAttribute('x2', p.x); line.setAttribute('y2', p.y);
-        line.setAttribute('stroke', color);
-        line.setAttribute('stroke-opacity', '0.28');
-        line.setAttribute('stroke-width', '1');
-        svg.appendChild(line);
-      });
-      [centerNode, ...points].forEach((p, i) => {
-        const isCenter = i === 0;
-        const circle = document.createElementNS(ns,'circle');
-        circle.setAttribute('cx', p.x); circle.setAttribute('cy', p.y);
-        circle.setAttribute('r', isCenter ? 9 : 5);
-        circle.setAttribute('fill', color);
-        circle.setAttribute('fill-opacity', isCenter ? '0.95' : '0.8');
-        svg.appendChild(circle);
-
-        const text = document.createElementNS(ns,'text');
-        text.setAttribute('x', p.x);
-        text.setAttribute('y', isCenter ? p.y - 18 : p.y + (p.y > centerNode.y ? 20 : -12));
-        text.setAttribute('text-anchor','middle');
-        text.setAttribute('font-family','JetBrains Mono, monospace');
-        text.setAttribute('font-size', isCenter ? '15' : '11');
-        text.setAttribute('fill', isCenter ? '#171717' : '#666666');
-        text.textContent = p.label;
-        svg.appendChild(text);
-      });
-    }
-
-    drawTree(center, awsPoints, '#142B4A');
-    drawTree(netCenter, netPoints, '#142B4A');
-
-    // faint connector between the two systems
-    const bridge = document.createElementNS(ns,'line');
-    bridge.setAttribute('x1', center.x); bridge.setAttribute('y1', center.y+20);
-    bridge.setAttribute('x2', netCenter.x); bridge.setAttribute('y2', netCenter.y-20);
-    bridge.setAttribute('stroke', '#142B4A');
-    bridge.setAttribute('stroke-dasharray', '2 6');
-    bridge.setAttribute('stroke-opacity', '0.3');
-    svg.appendChild(bridge);
-  }
-  buildCloudNetwork();
-
   document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => window.ScrollTrigger && ScrollTrigger.refresh()));
 
   /* =========================================================
@@ -299,7 +230,7 @@ email - email address
 contact - email, GitHub, LinkedIn
 clear - clear the screen`,
       whoami: 'Bhargav | B.Tech CSE (2027) | Aspiring Cloud & Software Engineer.',
-      about: 'I am a B.Tech CSE student interested in AWS Cloud, Python and backend development.\nI am seeking an entry-level role in AWS Cloud Support or Cloud Operations.\nI like building practical projects, such as tools that monitor, diagnose and recover cloud applications.',
+      about: 'I am a B.Tech CSE student interested in AWS Cloud, Python and backend development.\nI like building practical projects, such as tools that monitor, diagnose and recover cloud applications.',
       focus: 'AWS Cloud | Python | Backend Development',
       skills: `Programming: Python, Boto3, C
 AWS & Cloud: EC2, Lambda, S3, EBS, DynamoDB, Auto Scaling, VPC, IAM, ELB, CloudWatch, CloudTrail, Config, SSM, Step Functions, EventBridge, SNS, SQS
@@ -346,6 +277,14 @@ Python Fundamentals for Beginners - UniAthena`,
 GitHub: ${GH}
 LinkedIn: https://www.linkedin.com/in/n-bhargav-shanmukha-sai/`
     };
+    // Lenis skips any element marked data-lenis-prevent, so mark the terminal only
+    // while it can scroll in the wheel's direction. Otherwise Lenis scrolls the page.
+    terminalBody.addEventListener('wheel', (e) => {
+      const max = terminalBody.scrollHeight - terminalBody.clientHeight;
+      const canScroll = e.deltaY < 0 ? terminalBody.scrollTop > 0 : terminalBody.scrollTop < max - 1;
+      terminalBody.toggleAttribute('data-lenis-prevent', canScroll);
+    }, { passive: true });
+
     const prompt = termInput.closest('.term-prompt');
     const history = [];
     let index = 0;

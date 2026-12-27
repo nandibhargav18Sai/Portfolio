@@ -9,7 +9,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -158,10 +157,10 @@
       <h2 class="editorial-heading">About</h2>
       <div class="about-body glass-panel">
         <p>I am a B.Tech Computer Science and Engineering undergraduate at Bapatla Engineering College, graduating in 2027, with an academic percentage of 88.65%.</p>
-<p>I have hands-on AWS cloud project experience in Python automation and backend development, plus internships in Machine Learning and Generative AI.</p>
-<div class="about-tags"><span>AWS Cloud Support</span><span>Cloud Operations</span><span>Python Automation</span><span>Backend Development</span><span>Machine Learning</span><span>Generative AI</span></div>
-</div>
-<div class="about-meta">
+        <p>I have hands-on AWS cloud project experience in Python automation and backend development, plus internships in Machine Learning and Generative AI.</p>
+        <div class="about-tags"><span>AWS Cloud Support</span><span>Cloud Operations</span><span>Python Automation</span><span>Backend Development</span><span>Machine Learning</span><span>Generative AI</span></div>
+      </div>
+      <div class="about-meta">
         <div>
           <p class="meta-label">Field</p>
           <p class="meta-value">Computer Science &amp; Engineering</p>
@@ -182,7 +181,6 @@
   <section id="skills" class="section">
     <div class="section-inner">
       <h2 class="section-heading">Skills</h2>
-
       <div class="skills-layout">
         <div class="skills-canvas-wrap">
           <svg id="skills-network" viewBox="0 0 900 620" aria-hidden="true"></svg>
@@ -196,20 +194,52 @@
   <section id="projects" class="section">
     <div class="section-inner">
       <h2 class="section-heading">Projects</h2>
-
       <div class="project-list" id="project-list">
 
         <article class="project-row featured" data-index="01">
-<div class="project-row-main"><span class="project-number">01</span><div class="project-copy">
-<h3><a href="https://github.com/nandibhargav18Sai/RootTrace" target="_blank" rel="noopener noreferrer">RootTrace – AWS Incident Root-Cause Correlation &amp; Automated Recovery Engine</a></h3><p>An event-driven AWS incident monitoring and automated recovery system that detects application failures, investigates infrastructure signals, identifies probable causes and performs controlled recovery.</p>
-<details><summary>Details</summary><ul class="project-points"><li>Restored a stopped FastAPI service 9 seconds after its Amazon CloudWatch alarm fired during a test run.</li><li>Built an event-driven monitoring pipeline using Amazon CloudWatch, Amazon EventBridge and AWS Lambda.</li><li>Developed rule-based diagnosis for application, CPU, memory and disk incidents using CloudWatch metrics and EC2 service state collected through AWS Systems Manager.</li><li>Recorded incidents in Amazon DynamoDB and suppressed duplicate events within a 10-minute window.</li><li>Implemented controlled recovery with AWS Step Functions and SSM, restricted to a confirmed stopped service on an approved EC2 instance.</li><li>Verified recovery through systemd and /health checks before updating incident status and sending Amazon SNS email notifications.</li></ul></details><div class="tech-tags"><span>Python</span><span>Boto3</span><span>FastAPI</span><span>AWS</span><span>EC2</span><span>Lambda</span><span>Step Functions</span><span>CloudWatch</span><span>EventBridge</span><span>DynamoDB</span><span>SNS</span><span>Linux</span><span>Git</span></div>
-<a class="btn btn-ghost project-gh" href="https://github.com/nandibhargav18Sai/RootTrace" target="_blank" rel="noopener noreferrer" data-cursor="OPEN"><span>View on GitHub</span></a></div></div></article>
-<article class="project-row" data-index="02">
-<div class="project-row-main"><span class="project-number">02</span><div class="project-copy">
-<h3><a href="https://github.com/nandibhargav18Sai/AI-Writing-Assistant" target="_blank" rel="noopener noreferrer">AI-Powered Writing &amp; Content Automation Assistant</a></h3><p>A full-stack AI writing assistant that generates, improves and manages educational and professional content through LLM integration.</p>
-<details><summary>Details</summary><ul class="project-points"><li>Supports six content types and four editing functions: grammar correction, rewriting, summarization and expansion.</li><li>Filters restricted and off-topic requests using keyword checks and LLM-based topic classification.</li><li>Modular backend covering routing, prompts, validation, LLM integration and Notion support.</li><li>Pydantic request validation and save-to-Notion functionality.</li></ul></details><div class="tech-tags"><span>Python</span><span>FastAPI</span><span>Groq API</span><span>Notion API</span><span>JavaScript</span></div>
-<a class="btn btn-ghost project-gh" href="https://github.com/nandibhargav18Sai/AI-Writing-Assistant" target="_blank" rel="noopener noreferrer" data-cursor="OPEN"><span>View on GitHub</span></a></div></div>
-<div class="project-preview" aria-hidden="true"><div class="preview-graphic pg-02">
+          <div class="project-row-main">
+            <span class="project-number">01</span>
+            <div class="project-copy">
+              <h3><a href="https://github.com/nandibhargav18Sai/RootTrace" target="_blank" rel="noopener noreferrer">RootTrace – AWS Incident Root-Cause Correlation &amp; Automated Recovery Engine</a></h3>
+              <p>An event-driven AWS incident monitoring and automated recovery system that detects application failures, investigates infrastructure signals, identifies probable causes and performs controlled recovery.</p>
+              <details>
+                <summary>Details</summary>
+                <ul class="project-points">
+                  <li>Restored a stopped FastAPI service 9 seconds after its Amazon CloudWatch alarm fired during a test run.</li>
+                  <li>Built an event-driven monitoring pipeline using Amazon CloudWatch, Amazon EventBridge and AWS Lambda.</li>
+                  <li>Developed rule-based diagnosis for application, CPU, memory and disk incidents using CloudWatch metrics and EC2 service state collected through AWS Systems Manager.</li>
+                  <li>Recorded incidents in Amazon DynamoDB and suppressed duplicate events within a 10-minute window.</li>
+                  <li>Implemented controlled recovery with AWS Step Functions and SSM, restricted to a confirmed stopped service on an approved EC2 instance.</li>
+                  <li>Verified recovery through systemd and /health checks before updating incident status and sending Amazon SNS email notifications.</li>
+                </ul>
+              </details>
+              <div class="tech-tags"><span>Python</span><span>Boto3</span><span>FastAPI</span><span>AWS</span><span>EC2</span><span>Lambda</span><span>Step Functions</span><span>CloudWatch</span><span>EventBridge</span><span>DynamoDB</span><span>SNS</span><span>Linux</span><span>Git</span></div>
+              <a class="btn btn-ghost project-gh" href="https://github.com/nandibhargav18Sai/RootTrace" target="_blank" rel="noopener noreferrer" data-cursor="OPEN"><span>View on GitHub</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-row" data-index="02">
+          <div class="project-row-main">
+            <span class="project-number">02</span>
+            <div class="project-copy">
+              <h3><a href="https://github.com/nandibhargav18Sai/AI-Writing-Assistant" target="_blank" rel="noopener noreferrer">AI-Powered Writing &amp; Content Automation Assistant</a></h3>
+              <p>A full-stack AI writing assistant that generates, improves and manages educational and professional content through LLM integration.</p>
+              <details>
+                <summary>Details</summary>
+                <ul class="project-points">
+                  <li>Supports six content types and four editing functions: grammar correction, rewriting, summarization and expansion.</li>
+                  <li>Filters restricted and off-topic requests using keyword checks and LLM-based topic classification.</li>
+                  <li>Modular backend covering routing, prompts, validation, LLM integration and Notion support.</li>
+                  <li>Pydantic request validation and save-to-Notion functionality.</li>
+                </ul>
+              </details>
+              <div class="tech-tags"><span>Python</span><span>FastAPI</span><span>Groq API</span><span>Notion API</span><span>JavaScript</span></div>
+              <a class="btn btn-ghost project-gh" href="https://github.com/nandibhargav18Sai/AI-Writing-Assistant" target="_blank" rel="noopener noreferrer" data-cursor="OPEN"><span>View on GitHub</span></a>
+            </div>
+          </div>
+          <div class="project-preview" aria-hidden="true">
+            <div class="preview-graphic pg-02">
               <svg viewBox="0 0 260 160" class="preview-svg">
                 <line x1="30" y1="45" x2="200" y2="45" />
                 <line x1="30" y1="70" x2="230" y2="70" />
@@ -217,27 +247,50 @@
                 <line x1="30" y1="120" x2="210" y2="120" />
               </svg>
               <span class="preview-icon">✎</span>
-            </div></div></article>
-<article class="project-row" data-index="03">
-<div class="project-row-main"><span class="project-number">03</span><div class="project-copy">
-<h3><a href="https://github.com/nandibhargav18Sai/heart-disease-risk-predictor" target="_blank" rel="noopener noreferrer">Heart Disease Risk Prediction System</a></h3><p>A machine learning system that evaluates health-related input features and serves heart disease risk predictions through a FastAPI endpoint.</p>
-<details><summary>Details</summary><ul class="project-points"><li>Trained a Random Forest model on 302 de-duplicated records and 13 clinical features.</li><li>Achieved 86.9% test accuracy and 0.94 ROC-AUC.</li><li>Selected Random Forest over Logistic Regression, which achieved 82.0% accuracy.</li><li>Achieved 0.90 precision, 0.84 recall and 0.87 F1-score on the 61-record test set.</li><li>Saved the model with Joblib and exposed prediction class and probability through FastAPI.</li></ul></details><div class="tech-tags"><span>Python</span><span>Scikit-learn</span><span>Pandas</span><span>FastAPI</span></div>
-<a class="btn btn-ghost project-gh" href="https://github.com/nandibhargav18Sai/heart-disease-risk-predictor" target="_blank" rel="noopener noreferrer" data-cursor="OPEN"><span>View on GitHub</span></a></div></div>
-<div class="project-preview" aria-hidden="true"><div class="preview-graphic pg-01">
+            </div>
+          </div>
+        </article>
+
+        <article class="project-row" data-index="03">
+          <div class="project-row-main">
+            <span class="project-number">03</span>
+            <div class="project-copy">
+              <h3><a href="https://github.com/nandibhargav18Sai/heart-disease-risk-predictor" target="_blank" rel="noopener noreferrer">Heart Disease Risk Prediction System</a></h3>
+              <p>A machine learning system that evaluates health-related input features and serves heart disease risk predictions through a FastAPI endpoint.</p>
+              <details>
+                <summary>Details</summary>
+                <ul class="project-points">
+                  <li>Trained a Random Forest model on 302 de-duplicated records and 13 clinical features.</li>
+                  <li>Achieved 86.9% test accuracy and 0.94 ROC-AUC.</li>
+                  <li>Selected Random Forest over Logistic Regression, which achieved 82.0% accuracy.</li>
+                  <li>Achieved 0.90 precision, 0.84 recall and 0.87 F1-score on the 61-record test set.</li>
+                  <li>Saved the model with Joblib and exposed prediction class and probability through FastAPI.</li>
+                </ul>
+              </details>
+              <div class="tech-tags"><span>Python</span><span>Scikit-learn</span><span>Pandas</span><span>FastAPI</span></div>
+              <a class="btn btn-ghost project-gh" href="https://github.com/nandibhargav18Sai/heart-disease-risk-predictor" target="_blank" rel="noopener noreferrer" data-cursor="OPEN"><span>View on GitHub</span></a>
+            </div>
+          </div>
+          <div class="project-preview" aria-hidden="true">
+            <div class="preview-graphic pg-01">
               <svg viewBox="0 0 260 160" class="preview-svg">
                 <polyline points="0,90 40,90 55,50 70,120 85,30 100,90 140,90 155,70 170,105 185,90 260,90" />
               </svg>
               <span class="preview-icon">♥</span>
-            </div></div></article>
-</div>
-</div>
-</section>
-<!-- ============ CLOUD / AWS ============ -->
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CLOUD / AWS ============ -->
   <section id="cloud" class="section">
     <div class="section-inner cloud-grid">
       <div class="cloud-copy">
         <h2 class="cloud-heading">AWS<br>CloudOps</h2>
-</div>
+      </div>
     </div>
 
     <div class="section-inner terminal-wrap">
@@ -260,22 +313,71 @@
       <h2 class="section-heading">Certifications &amp; internships</h2>
 
       <ul class="cert-list">
-<li><span class="cert-node"></span><div><p class="cert-name">Generative AI Fundamentals</p><p class="cert-meta">Google Cloud</p></div></li>
-<li><span class="cert-node"></span><div><p class="cert-name">AWS Cloud Quest: Cloud Practitioner (Badge)</p><p class="cert-meta">AWS Skill Builder</p></div></li>
-<li><span class="cert-node"></span><div><p class="cert-name">Python Fundamentals for Beginners</p><p class="cert-meta">UniAthena</p></div></li>
-</ul>
-<div class="timeline experience"><h3 class="timeline-head">Internship experience</h3><div class="timeline-track">
-<div class="timeline-item"><span class="timeline-dot"></span><p class="timeline-year">May 2026 – June 2026</p><p class="timeline-title">Generative AI &amp; LLMs Intern — SkillDzire</p><div class="timeline-sub"><ul><li>Automated text-processing tasks using prompt engineering and LLM APIs.</li><li>Refined prompts to improve response relevance, consistency and alignment with task requirements.</li></ul></div></div>
-<div class="timeline-item"><span class="timeline-dot"></span><p class="timeline-year">May 2025 – June 2025</p><p class="timeline-title">Machine Learning Intern — SkillDzire</p><div class="timeline-sub"><ul><li>Explored and preprocessed structured datasets for machine learning.</li><li>Trained, tuned and evaluated supervised learning models using Scikit-learn.</li></ul></div></div>
-</div></div>
-<div class="timeline"><p class="eyebrow">Education</p><div class="timeline-track">
-<div class="timeline-item"><span class="timeline-dot"></span><p class="timeline-year">2021</p><p class="timeline-title">SSC</p><div class="timeline-sub">MVRS Viveka High School · GPA: 10.0</div></div>
-<div class="timeline-item"><span class="timeline-dot"></span><p class="timeline-year">2023</p><p class="timeline-title">Intermediate — MPC</p><div class="timeline-sub">Sri Chaitanya Junior College · 96.4%</div></div>
-<div class="timeline-item"><span class="timeline-dot"></span><p class="timeline-year">Expected 2027</p><p class="timeline-title">B.Tech, Computer Science and Engineering</p><div class="timeline-sub">Bapatla Engineering College · 88.65%</div></div>
-</div></div>
-</div>
-</section>
-<!-- ============ CONTACT ============ -->
+        <li><span class="cert-node"></span><div><p class="cert-name">Generative AI Fundamentals</p><p class="cert-meta">Google Cloud</p></div></li>
+        <li><span class="cert-node"></span><div><p class="cert-name">AWS Cloud Quest: Cloud Practitioner (Badge)</p><p class="cert-meta">AWS Skill Builder</p></div></li>
+        <li><span class="cert-node"></span><div><p class="cert-name">Python Fundamentals for Beginners</p><p class="cert-meta">UniAthena</p></div></li>
+      </ul>
+
+      <div class="timeline experience">
+        <h3 class="timeline-head">Internship experience</h3>
+        <div class="timeline-track">
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <p class="timeline-year">May 2026 – June 2026</p>
+            <p class="timeline-title">Generative AI &amp; LLMs Intern — SkillDzire</p>
+            <div class="timeline-sub">
+              <ul>
+                <li>Automated text-processing tasks using prompt engineering and LLM APIs.</li>
+                <li>Refined prompts to improve response relevance, consistency and alignment with task requirements.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <p class="timeline-year">May 2025 – June 2025</p>
+            <p class="timeline-title">Machine Learning Intern — SkillDzire</p>
+            <div class="timeline-sub">
+              <ul>
+                <li>Explored and preprocessed structured datasets for machine learning.</li>
+                <li>Trained, tuned and evaluated supervised learning models using Scikit-learn.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <p class="eyebrow">Education</p>
+        <div class="timeline-track">
+
+          <!-- Reverse-chronological order -->
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <p class="timeline-year">Expected 2027</p>
+            <p class="timeline-title">B.Tech, Computer Science and Engineering</p>
+            <div class="timeline-sub">Bapatla Engineering College · 88.65%</div>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <p class="timeline-year">2023</p>
+            <p class="timeline-title">Intermediate — MPC</p>
+            <div class="timeline-sub">Sri Chaitanya Junior College · 96.4%</div>
+          </div>
+
+          <div class="timeline-item">
+            <span class="timeline-dot"></span>
+            <p class="timeline-year">2021</p>
+            <p class="timeline-title">SSC</p>
+            <div class="timeline-sub">MVRS Viveka High School · GPA: 10.0</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
   <section id="contact" class="section">
     <div class="section-inner contact-grid">
       <div>
@@ -285,7 +387,6 @@
           <li><span>Location</span><span>Bapatla, Andhra Pradesh, India</span></li>
         </ul>
 
-        
         <div class="social-links">
           <a href="https://www.linkedin.com/in/n-bhargav-shanmukha-sai/" class="social-link magnetic" data-cursor="OPEN" aria-label="LinkedIn profile" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
